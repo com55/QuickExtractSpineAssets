@@ -64,6 +64,10 @@ if ($Mode -eq 'installed') {
     $itemArgs = '"{0}" @sel(true)' -f $sourceMain
 }
 
+if (($cmdPath -like "*'*") -or ($itemArgs -like "*'*")) {
+    throw "The resolved path contains a single quote, which cannot be embedded safely in the generated .nss. Add the item to shell.nss manually (see README, Nilesoft Shell section)."
+}
+
 # --- generate the import file ------------------------------------------------
 $importRelPath = 'imports/quick-extract.nss'
 $importFile    = Join-Path $ShellDir ($importRelPath -replace '/', '\')

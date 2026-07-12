@@ -86,9 +86,9 @@ Automatic (writes `imports\quick-extract.nss` and registers it in `shell.nss`; r
 powershell -ExecutionPolicy Bypass -File scripts\add_nilesoft_menu.ps1
 ```
 
-Use `-Mode installed` (installed app) or `-Mode source` (this repo's `.venv`) to override auto-detection, and `-ShellDir` if Nilesoft is not in `%ProgramFiles%\Nilesoft Shell`. If the Nilesoft folder is not writable, run from an elevated PowerShell.
+Use `-Mode installed` (installed app) or `-Mode source` (this repo's `.venv`) to override auto-detection, and `-ShellDir` if Nilesoft is not in `%ProgramFiles%\Nilesoft Shell`. If the Nilesoft folder is not writable, run from an elevated PowerShell. Uninstalling the app does not remove this menu item — delete `imports\quick-extract.nss` and its `import` line from `shell.nss`, or re-run the script in `-Mode source`.
 
-Manual — add one of these to your `shell.nss`, then reload (Ctrl + right-click the taskbar, or restart Explorer):
+Manual — add one of these to your `shell.nss`, then reload (Ctrl + right-click the taskbar or desktop, or restart Explorer):
 
 ```text
 // Installed app (adjust the path if you did not use the default per-user install)
