@@ -102,6 +102,7 @@ jobs:
             --version-file version_info.txt `
             --collect-data UnityPy `
             --collect-data archspec `
+            --collect-data fmod_toolkit `
             main.py
           if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with code: $LASTEXITCODE" }
           if (-not (Test-Path "dist/QuickExtractSpineAssets/QuickExtractSpineAssets.exe")) {
