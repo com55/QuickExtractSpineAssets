@@ -77,6 +77,8 @@ jobs:
           nuitka-version: main
           script-name: main.py
           mode: standalone
+          # MSVC runs out of heap (C1002) doing LTO on the huge UnityPy generated C module
+          lto: no
           windows-console-mode: ${{ env.CONSOLE_MODE }}
           windows-icon-from-ico: icon.ico
           company-name: com55
