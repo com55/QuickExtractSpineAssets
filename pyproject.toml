@@ -1,6 +1,6 @@
-[project]
+﻿[project]
 name = "QuickExtractSpineAssets"
-version = "0.1.0"
+version = "0.1.1"
 description = "Extract Spine .png / .skel / .atlas assets from Unity .bundle files."
 readme = "README.md"
 requires-python = ">=3.12"
