@@ -18,7 +18,7 @@ cd QuickExtractSpineAssets
 
 - **Spine asset extract** — Exports `.png`, `.skel`, and `.atlas` assets found in Unity `.bundle` containers
 - **Multi-file** — Accepts one or more bundle paths on the command line
-- **Right-click menu** — Installer can register **Quick Extract** on `.bundle` files via Registry (classic menu / Windows 11 "Show more options"; one process per selected file)
+- **Right-click menu** — Installer can register **Quick Extract** on `.bundle` files (classic menu / Windows 11 "Show more options") plus an **Open with → QuickExtractSpineAssets** entry that shows at the top level of the Windows 11 menu; one process per selected file
 - **Resilient load** — Truncation fallback when a bundle is slightly corrupted
 - **Error feedback** — On failure, shows a Windows error dialog and writes one `QuickExtractSpineAssets.error.txt` for the whole run (next to a target file when possible)
 - **Silent UI** — Release builds run without a console window
@@ -30,7 +30,9 @@ cd QuickExtractSpineAssets
 1. Download `QuickExtractSpineAssets-Setup-x64.exe` from Releases.
 2. Run the setup (per-user install under `%LOCALAPPDATA%\QuickExtractSpineAssets` — no admin required).
 3. Keep the **Add "Quick Extract" to the right-click menu for .bundle files** task enabled.
-4. Right-click any `.bundle` file → **Quick Extract** (on Windows 11, open **Show more options** if it is not in the short menu).
+4. Right-click any `.bundle` file → **Quick Extract** (on Windows 11 it lives under **Show more options**; the short menu instead offers **Open with → QuickExtractSpineAssets**).
+   - Tip: **Shift + right-click** opens the classic menu directly.
+   - The app is never set as the default `.bundle` handler — double-click behavior is unchanged.
 
 Extracted files are written beside the selected `.bundle`.
 
@@ -74,6 +76,42 @@ When extraction fails for a file:
 
 When the run completes without error but **no** `.png` / `.skel` / `.atlas` assets were found, an information dialog lists the checked file(s).
 
+## Nilesoft Shell (advanced, optional)
+
+If you use [Nilesoft Shell](https://nilesoft.org/) to replace the Windows context menu, the registry entries above do not apply — add a native item instead. **Skip this section if you don't already use Nilesoft Shell.**
+
+Automatic (writes `imports\quick-extract.nss` and registers it in `shell.nss`; re-run to update):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\add_nilesoft_menu.ps1
+```
+
+Use `-Mode installed` (installed app) or `-Mode source` (this repo's `.venv`) to override auto-detection, and `-ShellDir` if Nilesoft is not in `%ProgramFiles%\Nilesoft Shell`. If the Nilesoft folder is not writable, run from an elevated PowerShell.
+
+Manual — add one of these to your `shell.nss`, then reload (Ctrl + right-click the taskbar, or restart Explorer):
+
+```text
+// Installed app (adjust the path if you did not use the default per-user install)
+item(title='Quick Extract'
+     image=\uE16A
+     type='file'
+     find='.bundle'
+     mode='multi_single'
+     cmd='C:\Users\<you>\AppData\Local\QuickExtractSpineAssets\QuickExtractSpineAssets.exe'
+     args='@sel(true)')
+```
+
+```text
+// Run from source (adjust <repo> to your clone; needs `uv sync` first)
+item(title='Quick Extract'
+     image=\uE16A
+     type='file'
+     find='.bundle'
+     mode='multi_single'
+     cmd='<repo>\.venv\Scripts\pythonw.exe'
+     args='"<repo>\main.py" @sel(true)')
+```
+
 ## Build (CI / local packaging)
 
 Release packaging follows the same pattern as [AtlasToolkit](https://github.com/com55/AtlasToolkit):
@@ -110,6 +148,7 @@ Optional code signing in CI uses repository secrets `CERT_BASE64` and `CERT_PASS
 main.py                          # CLI entry
 icon.ico                          # App icons
 QuickExtractSpineAssets.iss     # Inno Setup script
+scripts/add_nilesoft_menu.ps1    # Optional Nilesoft Shell menu helper
 .github/workflows/               # Build & auto-tag
 pyproject.toml                   # Version + dependencies
 ```
