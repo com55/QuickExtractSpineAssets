@@ -79,6 +79,10 @@ jobs:
           mode: standalone
           windows-console-mode: ${{ env.CONSOLE_MODE }}
           windows-icon-from-ico: icon.ico
+          company-name: com55
+          product-name: QuickExtractSpineAssets
+          file-description: QuickExtractSpineAssets
+          product-version: ${{ steps.build_version.outputs.version }}
           include-package: UnityPy.resources
           include-package-data: |
             UnityPy
