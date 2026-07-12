@@ -60,6 +60,14 @@ Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAp
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: contextmenu
 
+; "Open with" registration for .bundle — appears in the Open with submenu at the
+; top level of the Windows 11 modern menu. Does NOT claim the default association.
+Root: HKA; Subkey: "Software\Classes\Applications\{#MyAppExeName}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#MyAppName}"; Flags: uninsdeletekey; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Applications\{#MyAppExeName}\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Applications\{#MyAppExeName}\SupportedTypes"; ValueType: string; ValueName: ".bundle"; ValueData: ""; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Applications\{#MyAppExeName}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\.bundle\OpenWithList\{#MyAppExeName}"; ValueType: none; Flags: uninsdeletekey; Tasks: contextmenu
+
 [Code]
 { Clean upgrade: run the previous version's uninstaller before installing new files. }
 
