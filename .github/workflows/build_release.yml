@@ -77,6 +77,7 @@ jobs:
           nuitka-version: main
           script-name: main.py
           mode: standalone
+          lto: no
           windows-console-mode: ${{ env.CONSOLE_MODE }}
           windows-icon-from-ico: icon.ico
           company-name: com55
