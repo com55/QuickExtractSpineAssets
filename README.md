@@ -116,7 +116,7 @@ item(title='Quick Extract'
 
 Release packaging follows the same pattern as [AtlasToolkit](https://github.com/com55/AtlasToolkit):
 
-1. **Nuitka** standalone build (`dist/main.dist`)
+1. **PyInstaller** onedir build (`dist/QuickExtractSpineAssets`)
 2. **Inno Setup** installer (`QuickExtractSpineAssets.iss`)
 3. Portable zip of the standalone folder
 
@@ -125,14 +125,14 @@ GitHub Actions workflows:
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `auto_tag.yml` | Push to `main` that changes `pyproject.toml` | Creates `vX.Y.Z` from the project version |
-| `build_release.yml` | Tag `v*`, workflow call, or manual dispatch | Builds Nuitka + Inno Setup + uploads release assets |
+| `build_release.yml` | Tag `v*`, workflow call, or manual dispatch | Builds PyInstaller + Inno Setup + uploads release assets |
 
 Manual test build (Actions → Build and Release → Run workflow):
 
 - Optional `test_version` like `0.1.1` (digits only)
 - Uploads installer + portable zip as artifacts (no GitHub Release unless tagged)
 
-Local Inno compile (after a Nuitka standalone build into `dist/main.dist`):
+Local Inno compile (after a PyInstaller build into `dist/QuickExtractSpineAssets`):
 
 ```text
 ISCC.exe /DMyAppVersion=0.1.0 QuickExtractSpineAssets.iss
@@ -156,7 +156,7 @@ pyproject.toml                   # Version + dependencies
 ## Acknowledgments
 
 - [UnityPy](https://github.com/K0lb3/UnityPy) — Unity asset reading / export
-- [Nuitka](https://nuitka.net/) — Python to native Windows build
+- [PyInstaller](https://pyinstaller.org/) — Python to standalone Windows build
 - [Inno Setup](https://jrsoftware.org/isinfo.php) — Windows installer
 - Build/release pattern adapted from [AtlasToolkit](https://github.com/com55/AtlasToolkit)
 

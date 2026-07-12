@@ -1,6 +1,6 @@
 ; QuickExtractSpineAssets — Inno Setup script (per-user install, no admin required).
 ; Version is injected by CI: ISCC.exe /DMyAppVersion=1.2.3 QuickExtractSpineAssets.iss
-; Packages the Nuitka standalone output in dist\main.dist into a single Setup.exe.
+; Packages the PyInstaller onedir output in dist\QuickExtractSpineAssets into a single Setup.exe.
 
 #ifndef MyAppVersion
   #define MyAppVersion "0.0.0"
@@ -49,7 +49,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "contextmenu"; Description: "Add ""{#MyAppContextVerb}"" to the right-click menu for .bundle files"; GroupDescription: "Shell integration:"; Flags: checkedonce
 
 [Files]
-Source: "dist\main.dist\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "dist\QuickExtractSpineAssets\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Registry]
 ; Per-user .bundle context menu (HKA -> HKCU under PrivilegesRequired=lowest).
