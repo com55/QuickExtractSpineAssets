@@ -11,5 +11,8 @@ requirements.txt
 installer/
 *.error.txt
 
+# Agent scratch
+.superpowers/
+
 # Virtual environments
 .venv
