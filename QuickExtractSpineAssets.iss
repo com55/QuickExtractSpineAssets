@@ -54,10 +54,11 @@ Source: "dist\QuickExtractSpineAssets\*"; DestDir: "{app}"; Flags: recursesubdir
 [Registry]
 ; Per-user .bundle context menu (HKA -> HKCU under PrivilegesRequired=lowest).
 ; Works on Windows 10 and in Windows 11 "Show more options" / classic menu.
-; MultiSelectModel=Single launches one process per selected file (like Nilesoft multi_single).
+; MultiSelectModel=Document keeps the verb visible on multi-select and launches one
+; process per selected file (Single would hide the verb for multiple files).
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}"; ValueType: string; ValueName: ""; ValueData: "{#MyAppContextVerb}"; Flags: uninsdeletekey; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\{#MyAppExeName},0"; Tasks: contextmenu
-Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Document"; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bundle\shell\{#MyAppContextVerb}\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: contextmenu
 
 ; "Open with" registration for .bundle — appears in the Open with submenu at the
