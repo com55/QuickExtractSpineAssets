@@ -77,8 +77,10 @@ jobs:
           nuitka-version: main
           script-name: main.py
           mode: standalone
-          # MSVC runs out of heap (C1002) compiling the huge UnityPy.classes generated C
-          # module; low-memory is Nuitka's documented remedy (fewer jobs, leaner codegen).
+          # MSVC deterministically runs out of heap (C1002) compiling the huge
+          # UnityPy.classes generated C module regardless of jobs/low-memory;
+          # gcc (MinGW64) handles the oversized translation unit.
+          mingw64: true
           low-memory: true
           lto: no
           windows-console-mode: ${{ env.CONSOLE_MODE }}
